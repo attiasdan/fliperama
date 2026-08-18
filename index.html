@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FLIPERAMA — portal de emuladores web de jogos de fliperama clássicos, jogáveis direto no navegador.">
+  <title>FLIPERAMA · Jogos de Fliperama Clássicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#grade">Pular para os jogos</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="logo-wrap">
+        <h1 class="logo neon-flicker" data-text="FLIPERAMA">FLIPERAMA</h1>
+        <p class="tagline">// PORTAL DE EMULADORES WEB — GAMES CLÁSSICOS DE ARCADE</p>
+      </div>
+      <div class="coin-slot" aria-hidden="true">
+        <div class="coin-slot-screen">INSERT COIN</div>
+        <button type="button" class="coin-btn" id="coinBtn" aria-label="Inserir crédito (acende o letreiro)">&#9654;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>INSERT COIN&nbsp;&nbsp;·&nbsp;&nbsp;PRESS START&nbsp;&nbsp;·&nbsp;&nbsp;1UP!&nbsp;&nbsp;·&nbsp;&nbsp;CRÉDITO&nbsp;&nbsp;·&nbsp;&nbsp;HIGH SCORE&nbsp;&nbsp;·&nbsp;&nbsp;GAME OVER&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+      <span>INSERT COIN&nbsp;&nbsp;·&nbsp;&nbsp;PRESS START&nbsp;&nbsp;·&nbsp;&nbsp;1UP!&nbsp;&nbsp;·&nbsp;&nbsp;CRÉDITO&nbsp;&nbsp;·&nbsp;&nbsp;HIGH SCORE&nbsp;&nbsp;·&nbsp;&nbsp;GAME OVER&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="controls" aria-label="Buscar e filtrar jogos">
+      <div class="search-box">
+        <label class="sr-only" for="search">Buscar jogo</label>
+        <span class="search-icon" aria-hidden="true">&#9906;</span>
+        <input type="search" id="search" placeholder="BUSCAR JOGO..." autocomplete="off">
+      </div>
+      <nav class="filters" id="filters" aria-label="Filtrar por categoria">
+        <button type="button" class="filter-chip is-active" data-cat="all">TODOS</button>
+        <button type="button" class="filter-chip" data-cat="classic">CLÁSSICO</button>
+        <button type="button" class="filter-chip" data-cat="platform">PLATAFORMA</button>
+        <button type="button" class="filter-chip" data-cat="shooter">TIRO</button>
+        <button type="button" class="filter-chip" data-cat="fighting">LUTA</button>
+        <button type="button" class="filter-chip" data-cat="racing">CORRIDA</button>
+        <button type="button" class="filter-chip" data-cat="sports">ESPORTE</button>
+        <button type="button" class="filter-chip" data-cat="adventure">AVENTURA</button>
+      </nav>
+    </section>
+
+    <p class="counter" id="counter" role="status" aria-live="polite"></p>
+
+    <section id="grade" class="grade" aria-label="Lista de jogos"></section>
+
+    <p class="empty" id="empty" hidden>NENHUM JOGO ENCONTRADO. TENTE OUTRA BUSCA.</p>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-meta" id="modalMeta"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="fullscreenBtn">&#10064; TELA CHEIA</button>
+          <a class="btn btn-ghost" id="archiveLink" href="#" target="_blank" rel="noopener">ABRIR NO ARCHIVE.ORG</a>
+          <button type="button" class="btn btn-ghost btn-close" id="closeBtn" aria-label="Fechar">&#10005;</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="emu-bar">
+          <span class="emu-label">EMULADOR</span>
+          <div class="emu-list" id="emuList" role="tablist" aria-label="Escolher emulador alternativo do jogo"></div>
+        </div>
+        <div class="embed-wrap">
+          <div class="embed-loading" id="embedLoading">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>CARREGANDO EMULADOR E ROM...</p>
+          </div>
+          <iframe id="gameFrame" class="game-frame" title="Emulador do jogo" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+        <p class="modal-hint">Dica: se o emulador padrão (Emularity/MAME via Internet Archive) travar ou não carregar, escolha outro acima. Cada botão usa um emulador/plataforma diferente. O som pode iniciar mudo — limitação do Archive.org. Use ESC para fechar.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-note">
+        Emulação web via <a href="https://archive.org/details/internetarcade" target="_blank" rel="noopener">Internet Archive · Internet Arcade</a> (Emularity/MAME).
+        FLIPERAMA é um portal de catálogo — os jogos são executados pelos serviços do Archive.org.
+      </p>
+      <p class="footer-highscore">HIGH SCORE: VOCÊ!</p>
+    </div>
+  </footer>
+
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
