@@ -19,8 +19,8 @@
         <h1 class="logo neon-flicker" data-text="FLIPERAMA">FLIPERAMA</h1>
         <p class="tagline">// PORTAL DE EMULADORES WEB — GAMES CLÁSSICOS DE ARCADE</p>
       </div>
-      <div class="coin-slot" aria-hidden="true">
-        <div class="coin-slot-screen">INSERT COIN</div>
+      <div class="coin-slot">
+        <div class="coin-slot-screen" aria-hidden="true">INSERT COIN</div>
         <button type="button" class="coin-btn" id="coinBtn" aria-label="Inserir crédito (acende o letreiro)">&#9654;</button>
       </div>
     </div>
@@ -75,7 +75,7 @@
       <div class="modal-body">
         <div class="emu-bar">
           <span class="emu-label">EMULADOR</span>
-          <div class="emu-list" id="emuList" role="tablist" aria-label="Escolher emulador alternativo do jogo"></div>
+          <div class="emu-list" id="emuList" role="group" aria-label="Escolher emulador alternativo do jogo"></div>
         </div>
         <div class="embed-wrap">
           <div class="embed-loading" id="embedLoading">
@@ -84,6 +84,7 @@
           </div>
           <iframe id="gameFrame" class="game-frame" title="Emulador do jogo" allow="fullscreen" allowfullscreen></iframe>
         </div>
+        <p class="modal-hint" id="embedFallback" role="status" hidden>O emulador está demorando. Você pode escolher outra opção acima ou usar “Abrir no Archive.org”.</p>
         <p class="modal-hint">Dica: se o emulador padrão (Emularity/MAME via Internet Archive) travar ou não carregar, escolha outro acima. Cada botão usa um emulador/plataforma diferente. O som pode iniciar mudo — limitação do Archive.org. Use ESC para fechar.</p>
       </div>
     </div>
